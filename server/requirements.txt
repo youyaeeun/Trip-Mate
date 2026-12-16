@@ -1,0 +1,9 @@
+fastapi>=0.115,<1
+uvicorn>=0.34,<1
+sqlalchemy>=2.0,<2.1
+psycopg[binary]>=3.2,<4
+httpx>=0.28,<1
+python-dotenv>=1,<2
+tzdata>=2025.1
+opening-hours-py==2.1.6
+Pillow>=13,<14

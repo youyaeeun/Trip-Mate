@@ -1,0 +1,7 @@
+*
+!requirements.txt
+!app/
+!app/*.py
+!migrate_sqlite.py
+**/__pycache__
+**/*.pyc

@@ -1,0 +1,36 @@
+services:
+  api:
+    build: ./server
+    environment:
+      DATABASE_URL: postgresql+psycopg://tripmate:tripmate_local@postgres:5432/tripmate
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - ./server/.env:/app/.env:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: tripmate
+      POSTGRES_USER: tripmate
+      POSTGRES_PASSWORD: tripmate_local
+    ports:
+      - "127.0.0.1:5433:5432"
+    restart: unless-stopped
+    volumes:
+      - tripmate_db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U tripmate -d tripmate"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+volumes:
+  tripmate_db:
